@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Dashboard - Toko Sembako{% endblock %}{% block heading %}Dashboard{% endblock %}{% block subtitle %}Ringkasan informasi penjualan toko Anda.{% endblock %}
+{% block content %}
+<div class="stats-grid">
+ <div class="stat-card"><div class="stat-icon purple">▤</div><div><span>Jenis Produk</span><strong>{{ product_count }}</strong><small>Produk terdaftar</small></div></div>
+ <div class="stat-card"><div class="stat-icon blue">▦</div><div><span>Total Stok</span><strong>{{ stock_count }}</strong><small>Jumlah seluruh barang</small></div></div>
+ <div class="stat-card"><div class="stat-icon green">Rp</div><div><span>Total Penjualan</span><strong class="money">Rp{{ "{:,.0f}".format(sales_total).replace(",", ".") }}</strong><small>Akumulasi transaksi</small></div></div>
+ <div class="stat-card"><div class="stat-icon orange">▣</div><div><span>Transaksi</span><strong>{{ sales_count }}</strong><small>Transaksi tersimpan</small></div></div>
+</div>
+<div class="panel"><div class="panel-head"><div><h2>Transaksi Terbaru</h2><p>Riwayat transaksi yang baru dicatat.</p></div><a class="btn light" href="{{ url_for('report') }}">Lihat laporan →</a></div>
+{% if latest %}<div class="table-wrap"><table><thead><tr><th>Produk</th><th>Jumlah</th><th>Total</th><th>Kasir</th></tr></thead><tbody>{% for item in latest %}<tr><td><b>{{ item.nama_produk }}</b></td><td>{{ item.jumlah }}</td><td class="price">Rp{{ "{:,.0f}".format(item.total).replace(",", ".") }}</td><td>{{ item.username }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty"><div class="empty-icon">▧</div><b>Belum ada transaksi</b><p>Transaksi yang dibuat akan muncul di sini.</p><a class="btn primary" href="{{ url_for('transaction') }}">Buat transaksi</a></div>{% endif %}</div>
+{% endblock %}

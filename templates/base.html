@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Toko Sembako{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar"><div class="brand-mark">TS</div><div><strong>TOKO SEMBAKO</strong><span>SISTEM INFORMASI PENJUALAN</span></div></header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-label">MENU UTAMA</div>
+      <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' else '' }}">▦ <span>Dashboard</span></a>
+      <a href="{{ url_for('products') }}" class="{{ 'active' if request.endpoint == 'products' else '' }}">▤ <span>Data Produk</span></a>
+      {% if session.get('role') == 'Admin' %}<a href="{{ url_for('add_product') }}" class="{{ 'active' if request.endpoint == 'add_product' else '' }}">＋ <span>Tambah Produk</span></a>{% endif %}
+      <a href="{{ url_for('transaction') }}" class="{{ 'active' if request.endpoint == 'transaction' else '' }}">▣ <span>Transaksi</span></a>
+      <a href="{{ url_for('report') }}" class="{{ 'active' if request.endpoint == 'report' else '' }}">▥ <span>Laporan</span></a>
+      <div class="sidebar-bottom"><div class="user-chip"><div class="avatar">{{ session.get('username','U')[0]|upper }}</div><div><b>{{ session.get('username','Pengguna') }}</b><small>{{ session.get('role','') }}</small></div></div><a href="{{ url_for('logout') }}">↪ <span>Keluar</span></a></div>
+    </aside>
+    <main class="content">
+      <div class="welcome-row"><div><div class="eyebrow">SISTEM PENJUALAN</div><h1>{% block heading %}Dashboard{% endblock %}</h1><p class="subheading">{% block subtitle %}Kelola toko sembako dengan lebih mudah.{% endblock %}</p></div><div class="date-pill">● Sistem Aktif</div></div>
+      {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+      {% block content %}{% endblock %}
+      <footer>© 2026 Sistem Informasi Penjualan Toko Sembako</footer>
+    </main>
+  </div>
+</body></html>
